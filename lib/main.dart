@@ -40,6 +40,16 @@ class _PokemonStarterScreenState extends State<PokemonStarterScreen> {
         children: [
           PokeHeader("Escolha seu Pokemon inicial"),
           PokemonCard(pokemon: pokemonSelected),
+          PokemonOptionsList(
+            options: starters,
+            pokemonSelected: pokemonSelected,
+            onSelected: (pokemon) {
+              setState(() {
+                pokemonSelected = pokemon;
+              });
+            },
+          ),
+
         ],
       ),
     );
@@ -114,3 +124,31 @@ class PokemonOption extends StatelessWidget {
     );
   }
 } 
+
+class PokemonOptionsList extends StatelessWidget {
+  final List<Pokemon> options;
+  final Pokemon pokemonSelected;
+  final Function(Pokemon) onSelected;
+  const PokemonOptionsList({
+    super.key,
+    required this.options,
+    required this.pokemonSelected,
+    required this.onSelected,
+  });
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: options.map((pokemon) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: PokemonOption(
+            pokemon: pokemon,
+            selected: pokemon == pokemonSelected,
+            onSelected: onSelected,
+          ),
+        );
+      }).toList(),
+    );
+  }
+}
